@@ -40,6 +40,18 @@
       --focus-ring: 0 0 0 3px rgba(139, 92, 246, 0.35);
     }
 
+    /* Modo escuro automático */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-cream: #1a1620;
+        --bg-surface: #241f2e;
+        --bg-soft-purple: #2e2545;
+        --text-dark: #F1ECF6;
+        --text-muted: #B6AEC4;
+        --border-soft: #3d3449;
+      }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
@@ -51,11 +63,8 @@
       overflow-x: hidden;
     }
 
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
       outline: none;
       box-shadow: var(--focus-ring);
     }
@@ -76,7 +85,6 @@
     }
     body.admin-mode .admin-bar { display: flex; }
     body.admin-view-mode .admin-bar { border-bottom-color: var(--warning); }
-
     .admin-bar-sub { font-size: 0.84rem; opacity: 0.9; margin-left: 8px; }
     .admin-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-admin-action {
@@ -92,9 +100,20 @@
       align-items: center;
       gap: 6px;
       transition: background .15s ease;
+      position: relative;
     }
     .btn-admin-action:hover { background: rgba(255, 255, 255, 0.12); }
     body.admin-view-mode #btnToggleView { background: rgba(255, 255, 255, 0.22); }
+
+    .admin-pending-badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
+    }
 
     /* ---------- HEADER ---------- */
     header {
@@ -111,6 +130,9 @@
       gap: 1rem;
       box-shadow: 0 2px 15px rgba(58, 28, 113, 0.06);
     }
+    @media (prefers-color-scheme: dark) {
+      header { background: rgba(36, 31, 46, 0.97); }
+    }
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo-wrap {
@@ -123,22 +145,20 @@
       box-shadow: 0 3px 10px rgba(58, 28, 113, 0.14);
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
     .brand-text span {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.72rem; font-weight: 700;
       color: var(--green-leaf);
       text-transform: uppercase;
       letter-spacing: 2.2px;
       line-height: 1;
     }
     .brand-text h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
+      font-size: 1.5rem; font-weight: 800;
       color: var(--purple-deep);
       line-height: 1.15;
     }
+    @media (prefers-color-scheme: dark) { .brand-text h1 { color: #C7A9FF; } }
 
     .header-actions {
       display: flex;
@@ -148,7 +168,7 @@
     }
 
     .btn-outline {
-      background: #fff;
+      background: var(--bg-surface);
       border: 1.5px solid var(--purple-deep);
       color: var(--purple-deep);
       padding: 7px 13px;
@@ -161,14 +181,15 @@
       transition: background .15s ease;
     }
     .btn-outline:hover { background: var(--bg-soft-purple); }
+    @media (prefers-color-scheme: dark) {
+      .btn-outline { color: #C7A9FF; border-color: #C7A9FF; }
+    }
 
     .cart-trigger {
       background: var(--purple-deep);
-      color: #fff;
-      border: none;
+      color: #fff; border: none;
       padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 700;
+      border-radius: 8px; font-weight: 700;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 8px;
       white-space: nowrap;
@@ -206,10 +227,10 @@
     .hero-welcome {
       font-family: 'Cinzel', serif;
       color: var(--purple-deep);
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1rem; font-weight: 700;
       letter-spacing: 3px;
     }
+    @media (prefers-color-scheme: dark) { .hero-welcome { color: #C7A9FF; } }
     .hero h2 {
       font-size: clamp(2rem, 4.5vw, 3.1rem);
       line-height: 1.1;
@@ -222,9 +243,9 @@
       letter-spacing: 4px;
     }
     .hero h2 .word-jacaranda { color: var(--purple-deep); font-weight: 800; }
+    @media (prefers-color-scheme: dark) { .hero h2 .word-jacaranda { color: #C7A9FF; } }
     .hero-slogan {
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-size: 1.1rem; font-weight: 600;
       color: var(--text-dark);
       max-width: 580px;
       margin: 0.6rem auto 0.4rem;
@@ -280,7 +301,7 @@
     }
     .search-wrap input {
       width: 100%;
-      padding: 11px 12px 11px 36px;
+      padding: 11px 44px 11px 36px;
       border: 1.5px solid var(--border-soft);
       border-radius: 9px;
       background: var(--bg-surface);
@@ -288,6 +309,32 @@
       font-size: 0.92rem;
       color: var(--text-dark);
     }
+    .search-actions {
+      position: absolute;
+      right: 6px; top: 50%; transform: translateY(-50%);
+      display: flex; gap: 4px;
+    }
+    .search-action-btn {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      transition: background .15s ease;
+    }
+    .search-action-btn:hover { background: var(--bg-soft-purple); color: var(--purple-deep); }
+    .search-action-btn.recording {
+      background: var(--danger); color: #fff;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
     .catalog-toolbar select {
       padding: 11px 12px;
       border: 1.5px solid var(--border-soft);
@@ -301,6 +348,7 @@
 
     .section-header { text-align: center; margin-bottom: 2.2rem; }
     .section-header h3 { font-size: 2rem; color: var(--purple-deep); }
+    @media (prefers-color-scheme: dark) { .section-header h3 { color: #C7A9FF; } }
     .section-header p { color: var(--text-muted); font-size: 0.92rem; margin-top: 0.3rem; }
 
     .empty-results {
@@ -316,7 +364,6 @@
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 2rem;
     }
-
     .product-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
@@ -331,6 +378,15 @@
       transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(58, 28, 113, 0.12);
     }
+    .product-card.highlight {
+      outline: 3px solid var(--green-bright);
+      outline-offset: 4px;
+      animation: highlightPulse 1.5s ease 1;
+    }
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(94, 135, 38, 0.6); }
+      100% { box-shadow: 0 0 0 24px rgba(94, 135, 38, 0); }
+    }
 
     .product-img-wrap {
       height: 220px;
@@ -342,6 +398,7 @@
       width: 100%; height: 100%;
       object-fit: cover;
       transition: transform .3s ease;
+      cursor: pointer;
     }
     .product-card:hover .product-img-wrap img { transform: scale(1.04); }
 
@@ -356,6 +413,10 @@
       font-weight: 600;
       z-index: 2;
     }
+    .product-badge.last-units {
+      background: var(--danger);
+      animation: pulse 1.5s infinite;
+    }
     .sold-out-overlay {
       position: absolute;
       inset: 0;
@@ -366,6 +427,18 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       z-index: 3;
+    }
+    .img-count-badge {
+      position: absolute;
+      bottom: 10px; right: 10px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      z-index: 2;
+      display: flex; align-items: center; gap: 4px;
     }
 
     .product-body {
@@ -380,6 +453,7 @@
       color: var(--purple-deep);
       margin-bottom: 0.45rem;
     }
+    @media (prefers-color-scheme: dark) { .product-title { color: #C7A9FF; } }
     .product-desc {
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -395,6 +469,7 @@
     }
     .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .price { font-size: 1.4rem; font-weight: 800; color: var(--purple-deep); }
+    @media (prefers-color-scheme: dark) { .price { color: #C7A9FF; } }
     .stock-tag {
       font-size: 0.76rem;
       font-weight: 700;
@@ -419,6 +494,7 @@
       transition: background .15s ease;
     }
     .btn-add:hover:not(:disabled) { background: #E6DCF5; }
+    @media (prefers-color-scheme: dark) { .btn-add { color: #C7A9FF; } }
     .btn-buy-now {
       background: var(--green-leaf);
       border: 1.5px solid var(--green-leaf);
@@ -433,6 +509,19 @@
     .btn-buy-now:hover:not(:disabled) { background: var(--green-bright); }
     .btn-add:disabled, .btn-buy-now:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .btn-detail-link {
+      background: none;
+      border: none;
+      color: var(--purple-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+    @media (prefers-color-scheme: dark) { .btn-detail-link { color: #C7A9FF; } }
+
     .admin-card-panel {
       display: none;
       flex-direction: column;
@@ -443,6 +532,7 @@
       border-radius: 10px;
       border: 1px dashed var(--border-soft);
     }
+    @media (prefers-color-scheme: dark) { .admin-card-panel { background: #1a1620; } }
     body.admin-mode:not(.admin-view-mode) .admin-card-panel { display: flex; }
 
     .stock-quick-control {
@@ -457,7 +547,7 @@
       width: 28px; height: 28px;
       border-radius: 6px;
       border: 1px solid var(--purple-deep);
-      background: #fff;
+      background: var(--bg-surface);
       color: var(--purple-deep);
       font-weight: 800;
       cursor: pointer;
@@ -507,6 +597,74 @@
     }
     .pillar-item p { font-size: 0.9rem; opacity: 0.9; }
 
+    /* Selos de confiança */
+    .trust-bar {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.2rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+    .trust-item {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--text-dark);
+    }
+    .trust-item i {
+      color: var(--green-leaf);
+      font-size: 1.15rem;
+    }
+
+    /* FAQ */
+    .faq-section {
+      max-width: 800px;
+      margin: 3rem auto 0;
+      padding: 0 5%;
+    }
+    .faq-section h3 {
+      font-size: 1.7rem; color: var(--purple-deep);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    @media (prefers-color-scheme: dark) { .faq-section h3 { color: #C7A9FF; } }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 14px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--purple-deep);
+      font-size: 0.95rem;
+    }
+    @media (prefers-color-scheme: dark) { .faq-item summary { color: #C7A9FF; } }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: var(--text-muted);
+      transition: transform .2s ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(180deg); }
+    .faq-item p {
+      padding: 0 18px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
     .green-tagline-bar {
       background: var(--green-leaf);
       color: #fff;
@@ -516,6 +674,7 @@
       font-size: 0.9rem;
       letter-spacing: 1px;
       text-transform: uppercase;
+      margin-top: 3rem;
     }
 
     /* ---------- FOOTER ---------- */
@@ -536,6 +695,7 @@
       cursor: pointer;
       font-size: 0.85rem;
     }
+    @media (prefers-color-scheme: dark) { .link-btn { color: #C7A9FF; } }
     .link-btn:hover { color: var(--purple-deep); }
 
     .social-btn {
@@ -574,6 +734,7 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
       animation: modalIn .2s ease;
     }
+    .modal.wide { max-width: 720px; }
     @keyframes modalIn {
       from { transform: translateY(-12px); opacity: 0; }
       to   { transform: translateY(0);     opacity: 1; }
@@ -587,11 +748,13 @@
       font-size: 1.5rem;
       cursor: pointer;
       line-height: 1;
-      padding: 4px;
+      padding: 4px 8px;
       border-radius: 6px;
+      z-index: 10;
     }
     .modal-close:hover { background: var(--bg-cream); }
     .modal h3 { font-size: 1.5rem; color: var(--purple-deep); margin-bottom: 0.5rem; }
+    @media (prefers-color-scheme: dark) { .modal h3 { color: #C7A9FF; } }
     .muted-note { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem; }
 
     .form-group { margin-bottom: 1rem; }
@@ -618,6 +781,18 @@
     .form-group input:focus,
     .form-group textarea:focus,
     .form-group select:focus { border-color: var(--purple-light); }
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: var(--danger);
+      background: rgba(220,38,38,0.05);
+    }
+    .form-group .field-error {
+      display: block;
+      color: var(--danger);
+      font-size: 0.78rem;
+      margin-top: 4px;
+      font-weight: 600;
+    }
 
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-error { color: var(--danger); font-size: 0.84rem; margin-bottom: 8px; font-weight: 600; }
@@ -646,6 +821,7 @@
       margin-top: 10px;
       display: inline-block;
     }
+    @media (prefers-color-scheme: dark) { .btn-link-subtle { color: #C7A9FF; } }
 
     .privacy-content { font-size: 0.9rem; color: var(--text-dark); }
     .privacy-content ul { margin: 0.6rem 0 1rem 1.2rem; }
@@ -658,6 +834,16 @@
       right: 10px; top: 50%; transform: translateY(-50%);
       font-size: 0.85rem;
     }
+    .cep-status.loading {
+      width: 14px; height: 14px;
+      border: 2px solid var(--border-soft);
+      border-top-color: var(--purple-deep);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      text-indent: -9999px;
+      overflow: hidden;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
 
     /* ---------- CARRINHO ---------- */
     .cart-drawer-overlay {
@@ -672,7 +858,7 @@
     .cart-drawer {
       background: var(--bg-surface);
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       height: 100%;
       padding: 1.5rem;
       display: flex;
@@ -691,6 +877,7 @@
       padding-bottom: 1rem;
     }
     .cart-drawer-head h3 { color: var(--purple-deep); font-size: 1.5rem; }
+    @media (prefers-color-scheme: dark) { .cart-drawer-head h3 { color: #C7A9FF; } }
     .cart-close {
       background: none;
       border: none;
@@ -698,7 +885,7 @@
       font-size: 1.6rem;
       cursor: pointer;
       line-height: 1;
-      padding: 4px;
+      padding: 4px 8px;
       border-radius: 6px;
     }
     .cart-close:hover { background: var(--bg-cream); }
@@ -728,6 +915,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    @media (prefers-color-scheme: dark) { .cart-item-info h4 { color: #C7A9FF; } }
     .cart-item-info small { display: block; font-size: 0.78rem; color: var(--text-muted); }
     .cart-item-info .cart-price {
       font-size: 0.84rem;
@@ -745,12 +933,13 @@
       width: 28px; height: 28px;
       border-radius: 6px;
       border: 1px solid var(--purple-deep);
-      background: #fff;
+      background: var(--bg-surface);
       color: var(--purple-deep);
       font-weight: 700;
       cursor: pointer;
       transition: background .15s ease;
     }
+    @media (prefers-color-scheme: dark) { .qty-btn { color: #C7A9FF; } }
     .qty-btn:hover { background: var(--bg-soft-purple); }
     .cart-remove-btn {
       background: none;
@@ -764,14 +953,64 @@
     }
     .cart-remove-btn:hover { background: rgba(220, 38, 38, 0.1); }
 
-    .cart-footer { border-top: 1px solid var(--border-soft); padding-top: 1rem; }
+    .coupon-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .coupon-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .coupon-row button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--purple-deep);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .coupon-row button:hover { background: var(--purple-mid); }
+    .coupon-feedback {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .coupon-feedback.ok { color: var(--green-leaf); }
+    .coupon-feedback.err { color: var(--danger); }
+
+    .cart-footer { border-top: 1px solid var(--border-soft); padding-top: 0.9rem; }
     .cart-total {
       display: flex;
       justify-content: space-between;
       font-size: 1.2rem;
       font-weight: 800;
       color: var(--purple-deep);
-      margin-bottom: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    @media (prefers-color-scheme: dark) { .cart-total { color: #C7A9FF; } }
+    .cart-subtotal, .cart-shipping-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .cart-discount {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--green-leaf);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
     }
     .free-shipping-note {
       font-size: 0.82rem;
@@ -835,7 +1074,6 @@
       box-shadow: 0 6px 20px rgba(58, 28, 113, 0.06);
     }
     body.client-mode .client-area-panel { display: block; }
-
     .client-area-header {
       display: flex;
       justify-content: space-between;
@@ -847,6 +1085,7 @@
       border-bottom: 1px solid var(--border-soft);
     }
     .client-area-header h3 { color: var(--purple-deep); font-size: 1.4rem; }
+    @media (prefers-color-scheme: dark) { .client-area-header h3 { color: #C7A9FF; } }
     .client-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.2rem; }
     .client-tab {
       padding: 8px 16px;
@@ -877,6 +1116,7 @@
       font-size: 0.9rem;
     }
     .address-card strong { color: var(--purple-deep); }
+    @media (prefers-color-scheme: dark) { .address-card strong { color: #C7A9FF; } }
     .address-actions { display: flex; gap: 8px; margin-top: 0.8rem; flex-wrap: wrap; }
 
     .freight-result {
@@ -888,8 +1128,17 @@
       color: var(--purple-deep);
       font-size: 0.92rem;
     }
-    .freight-result small { display: block; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
-    .freight-result.error { background: rgba(220, 38, 38, 0.12); color: var(--danger); }
+    @media (prefers-color-scheme: dark) { .freight-result { color: #C7A9FF; } }
+    .freight-result small {
+      display: block;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .freight-result.error {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+    }
 
     .client-info-badge {
       display: none;
@@ -940,6 +1189,127 @@
       to   { transform: translateX(0);    opacity: 1; }
     }
 
+    /* ---------- GALERIA (modal detalhe) ---------- */
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft-purple);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .gallery-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .gallery-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.85);
+      color: var(--purple-deep);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .gallery-arrow.prev { left: 10px; }
+    .gallery-arrow.next { right: 10px; }
+    .gallery-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .gallery-thumb {
+      flex-shrink: 0;
+      width: 64px; height: 64px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color .15s ease;
+    }
+    .gallery-thumb.active { border-color: var(--purple-deep); }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-specs {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+    .detail-specs strong { color: var(--purple-deep); }
+    @media (prefers-color-scheme: dark) { .detail-specs strong { color: #C7A9FF; } }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* ---------- TABELA PEDIDOS (admin) ---------- */
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .orders-table th,
+    .orders-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    .orders-table th {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .orders-table tr.new-order { background: rgba(94, 135, 38, 0.08); }
+    .order-status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .order-status-tag.novo {
+      background: rgba(220, 38, 38, 0.15);
+      color: var(--danger);
+    }
+    .order-status-tag.atendido {
+      background: rgba(74, 107, 29, 0.15);
+      color: var(--green-leaf);
+    }
+    .order-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .order-btn.mark-done {
+      background: var(--green-leaf);
+      color: #fff;
+      margin-top: 4px;
+    }
+    .order-btn.mark-done:hover { background: var(--green-bright); }
+
     /* ---------- RESPONSIVO ---------- */
     @media (max-width: 900px) {
       .catalog-toolbar { grid-template-columns: 1fr; }
@@ -957,6 +1327,8 @@
       .admin-bar { padding: 10px 4%; }
       .admin-bar-sub { display: none; }
       .btn-admin-action { padding: 5px 9px; font-size: 0.75rem; }
+      .trust-bar { grid-template-columns: 1fr; }
+      .detail-actions { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -968,14 +1340,21 @@
   <div class="admin-bar" id="adminBar" role="status" aria-live="polite">
     <div>
       <strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Modo Administrador</strong>
-      <span class="admin-bar-sub">Edição liberada — alterações visíveis para todos os visitantes</span>
+      <span class="admin-bar-sub">Edição local liberada — lembre-se de exportar o backup</span>
     </div>
     <div class="admin-bar-actions">
       <button type="button" class="btn-admin-action" id="btnToggleView" onclick="toggleAdminView()">
         <i class="fa-solid fa-eye" aria-hidden="true"></i> <span>Ver como cliente</span>
       </button>
+      <button type="button" class="btn-admin-action" onclick="openOrdersAdminModal()">
+        <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Pedidos
+        <span class="admin-pending-badge" id="pendingOrdersBadge" hidden>0</span>
+      </button>
+      <button type="button" class="btn-admin-action" onclick="openCouponsModal()">
+        <i class="fa-solid fa-tag" aria-hidden="true"></i> Cupons
+      </button>
       <button type="button" class="btn-admin-action" onclick="openProductModal()">
-        <i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar Muda
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar
       </button>
       <button type="button" class="btn-admin-action" onclick="exportData()">
         <i class="fa-solid fa-file-export" aria-hidden="true"></i> Exportar
@@ -984,7 +1363,7 @@
         <i class="fa-solid fa-file-import" aria-hidden="true"></i> Importar
       </button>
       <button type="button" class="btn-admin-action" onclick="resetAdminPassword()">
-        <i class="fa-solid fa-key" aria-hidden="true"></i> Redefinir Senha
+        <i class="fa-solid fa-key" aria-hidden="true"></i> Senha
       </button>
       <button type="button" class="btn-admin-action" onclick="logoutAdmin()">
         <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sair
@@ -1009,6 +1388,10 @@
         <span id="clientNameDisplay">Cliente</span>
       </span>
 
+      <button type="button" class="btn-outline" onclick="shareCatalog()" title="Compartilhar catálogo" aria-label="Compartilhar">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+      </button>
+
       <button type="button" class="btn-outline" id="clientAccessBtn" onclick="openClientModal()">
         <i class="fa-solid fa-user" aria-hidden="true"></i> <span class="hide-sm">Área do Cliente</span>
       </button>
@@ -1020,7 +1403,7 @@
       <button type="button" class="cart-trigger" onclick="toggleCart(true)" aria-label="Abrir carrinho">
         <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
         <span class="hide-sm">Carrinho</span>
-        <span class="cart-badge" id="cartCount">0</span>
+        <span class="cart-badge" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
       </button>
     </div>
   </header>
@@ -1037,6 +1420,12 @@
     <p class="hero-slogan">Onde a natureza floresce e os sonhos criam raízes.</p>
     <p class="hero-sub">Plante hoje, colha um amanhã melhor! Árvores selecionadas que geram sombra, beleza, bem-estar e valorizam o seu espaço.</p>
   </section>
+
+  <div class="trust-bar">
+    <div class="trust-item"><i class="fa-solid fa-truck-fast"></i> Entrega para todo o Brasil</div>
+    <div class="trust-item"><i class="fa-solid fa-seedling"></i> Mudas saudáveis garantidas</div>
+    <div class="trust-item"><i class="fa-brands fa-whatsapp"></i> Suporte direto no WhatsApp</div>
+  </div>
 
   <main class="container">
     <div class="admin-stats" id="adminStats">
@@ -1080,35 +1469,42 @@
         <div class="form-group">
           <label for="addrCep">CEP *</label>
           <div class="cep-row">
-            <input type="text" id="addrCep" placeholder="35160-000" maxlength="9" oninput="formatCepInput(this)" onblur="lookupCep('addrCep','addrStreet','addrNeighborhood','addrCity','addrState')" />
+            <input type="text" id="addrCep" placeholder="35160-000" maxlength="9"
+                   oninput="formatCepInput(this)"
+                   onblur="lookupCep('addrCep','addrStreet','addrNeighborhood','addrCity','addrState')" />
             <span class="cep-status" id="addrCepStatus"></span>
           </div>
         </div>
 
         <div class="form-group">
           <label for="addrStreet">Rua / Logradouro *</label>
-          <input type="text" id="addrStreet" placeholder="Ex: Rua das Flores" />
+          <input type="text" id="addrStreet" placeholder="Ex: Rua das Flores"
+                 onblur="validateField(this, v => v.trim().length >= 3, 'Informe o logradouro')" />
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
             <label for="addrNumber">Número *</label>
-            <input type="text" id="addrNumber" placeholder="Ex: 123" />
+            <input type="text" id="addrNumber" placeholder="Ex: 123"
+                   onblur="validateField(this, v => v.trim().length > 0, 'Informe o número')" />
           </div>
           <div class="form-group">
             <label for="addrNeighborhood">Bairro *</label>
-            <input type="text" id="addrNeighborhood" placeholder="Ex: Centro" />
+            <input type="text" id="addrNeighborhood" placeholder="Ex: Centro"
+                   onblur="validateField(this, v => v.trim().length >= 2, 'Informe o bairro')" />
           </div>
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
             <label for="addrCity">Cidade *</label>
-            <input type="text" id="addrCity" placeholder="Ex: Ipatinga" />
+            <input type="text" id="addrCity" placeholder="Ex: Ipatinga"
+                   onblur="validateField(this, v => v.trim().length >= 2, 'Informe a cidade')" />
           </div>
           <div class="form-group">
             <label for="addrState">Estado (UF) *</label>
-            <input type="text" id="addrState" placeholder="MG" maxlength="2" style="text-transform: uppercase;" />
+            <input type="text" id="addrState" placeholder="MG" maxlength="2" style="text-transform: uppercase;"
+                   onblur="validateField(this, v => /^[A-Za-z]{2}$/.test(v.trim()), 'UF com 2 letras (ex.: MG)')" />
           </div>
         </div>
 
@@ -1159,7 +1555,14 @@
     <div class="catalog-toolbar">
       <div class="search-wrap">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="searchInput" placeholder="Buscar muda por nome ou descrição…" oninput="applyFilters()" aria-label="Buscar mudas" />
+        <input type="search" id="searchInput" placeholder="Buscar muda… (pressione / para focar)"
+               oninput="applyFilters()" aria-label="Buscar mudas" />
+        <div class="search-actions">
+          <button type="button" class="search-action-btn" id="voiceSearchBtn"
+                  onclick="startVoiceSearch()" title="Buscar por voz" aria-label="Buscar por voz">
+            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
       <select id="sortSelect" onchange="applyFilters()" aria-label="Ordenar catálogo">
         <option value="default">Ordenar: Relevância</option>
@@ -1181,6 +1584,30 @@
 
     <div class="products-grid" id="productsGrid"></div>
     <p class="empty-results" id="emptyResults" hidden>Nenhuma muda encontrada para os filtros atuais.</p>
+
+    <section class="faq-section">
+      <h3>Perguntas frequentes</h3>
+      <details class="faq-item">
+        <summary>Quanto tempo leva para o Jacarandá florir?</summary>
+        <p>Em condições ideais (sol pleno, solo bem drenado), a floração começa entre 3 e 5 anos após o plantio da muda. A copa roxa costuma aparecer na primavera.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como faço o plantio da muda?</summary>
+        <p>Cave um berço do tamanho do torrão, misture terra vegetal e adubo orgânico, plante mantendo o coleto da muda no nível do solo e regue generosamente. Rega regular nos primeiros 6 meses.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Vocês entregam em todo o Brasil?</summary>
+        <p>Sim! O frete é estimado por faixa de CEP no carrinho. O valor definitivo é confirmado pelo WhatsApp antes do envio.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se a muda chegar danificada?</summary>
+        <p>Enviamos com embalagem especial. Se houver qualquer problema no recebimento, fale com a gente pelo WhatsApp em até 48h — trocamos ou reembolsamos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Preciso de autorização para plantar?</summary>
+        <p>Para plantar em calçadas ou áreas públicas, verifique a legislação municipal. Em quintais e propriedades privadas, não é necessária autorização.</p>
+      </details>
+    </section>
   </main>
 
   <section class="pillars-section">
@@ -1198,7 +1625,7 @@
       <div class="pillar-item">
         <div class="pillar-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
         <h4>Sustentável e Duradouro</h4>
-        <p>Cultivando futuro, plantando vida e atraindo biodiversidade.</p>
+        <p>Cultivando futuro, plantando vida e atraíndo biodiversidade.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-icon"><i class="fa-solid fa-tree-city" aria-hidden="true"></i></div>
@@ -1240,84 +1667,92 @@
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Modal Cliente -->
-  <div class="overlay" id="clientAuthModal" role="dialog" aria-modal="true" aria-labelledby="clientAuthTitle">
+  <div class="overlay" id="clientAuthModal" role="dialog" aria-modal="true" aria-labelledby="clientAuthTitle" onclick="if(event.target===this) closeModal('clientAuthModal')">
     <div class="modal">
       <button type="button" class="modal-close" onclick="closeModal('clientAuthModal')" aria-label="Fechar">&times;</button>
 
       <div id="clientRegisterView">
         <h3 id="clientAuthTitle">Criar Conta</h3>
         <p class="muted-note">Cadastre-se para salvar seu endereço e acompanhar seus pedidos.</p>
-        <div class="form-group">
-          <label for="clientNewUser">Nome de Usuário *</label>
-          <input type="text" id="clientNewUser" placeholder="joao123" autocomplete="username" />
-        </div>
-        <div class="form-group">
-          <label for="clientNewPass">Senha *</label>
-          <input type="password" id="clientNewPass" placeholder="Mínimo 4 caracteres" autocomplete="new-password" />
-        </div>
-        <div class="form-group">
-          <label for="clientConfirmPass">Repita a Senha *</label>
-          <input type="password" id="clientConfirmPass" placeholder="Digite novamente" autocomplete="new-password" />
-        </div>
-        <p id="clientRegisterError" class="form-error" hidden></p>
-        <button type="button" class="btn-primary" onclick="submitClientRegister()">Cadastrar</button>
+        <form onsubmit="event.preventDefault(); submitClientRegister();">
+          <div class="form-group">
+            <label for="clientNewUser">Nome de Usuário *</label>
+            <input type="text" id="clientNewUser" placeholder="joao123" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="clientNewPass">Senha *</label>
+            <input type="password" id="clientNewPass" placeholder="Mínimo 4 caracteres" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="clientConfirmPass">Repita a Senha *</label>
+            <input type="password" id="clientConfirmPass" placeholder="Digite novamente" autocomplete="new-password" />
+          </div>
+          <p id="clientRegisterError" class="form-error" hidden></p>
+          <button type="submit" class="btn-primary">Cadastrar</button>
+        </form>
         <button type="button" class="btn-link-subtle" onclick="switchClientAuthView('login')">Já tenho conta — Entrar</button>
       </div>
 
       <div id="clientLoginView" hidden>
         <h3>Entrar</h3>
         <p class="muted-note">Acesse com seu nome de usuário e senha.</p>
-        <div class="form-group">
-          <label for="clientLoginUser">Usuário</label>
-          <input type="text" id="clientLoginUser" placeholder="Seu usuário" autocomplete="username" />
-        </div>
-        <div class="form-group">
-          <label for="clientLoginPass">Senha</label>
-          <input type="password" id="clientLoginPass" placeholder="Sua senha" autocomplete="current-password" />
-        </div>
-        <p id="clientLoginError" class="form-error" hidden>Usuário ou senha incorretos.</p>
-        <button type="button" class="btn-primary" onclick="submitClientLogin()">Entrar</button>
+        <form onsubmit="event.preventDefault(); submitClientLogin();">
+          <div class="form-group">
+            <label for="clientLoginUser">Usuário</label>
+            <input type="text" id="clientLoginUser" placeholder="Seu usuário" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="clientLoginPass">Senha</label>
+            <input type="password" id="clientLoginPass" placeholder="Sua senha" autocomplete="current-password" />
+          </div>
+          <p id="clientLoginError" class="form-error" hidden>Usuário ou senha incorretos.</p>
+          <button type="submit" class="btn-primary">Entrar</button>
+        </form>
         <button type="button" class="btn-link-subtle" onclick="switchClientAuthView('register')">Não tenho conta — Cadastrar</button>
       </div>
     </div>
   </div>
 
   <!-- Modal Admin -->
-  <div class="overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <div class="overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle" onclick="if(event.target===this) closeModal('adminAuthModal')">
     <div class="modal">
       <button type="button" class="modal-close" onclick="closeModal('adminAuthModal')" aria-label="Fechar">&times;</button>
 
       <div id="setupPasswordView" hidden>
         <h3 id="adminAuthTitle">Criar Senha do Administrador</h3>
-        <p class="muted-note">Primeiro acesso: crie sua senha. Ela é armazenada com hash SHA-256.</p>
-        <div class="form-group">
-          <label for="newAdminPass">Nova senha</label>
-          <input type="password" id="newAdminPass" placeholder="Mínimo 6 caracteres" />
-        </div>
-        <div class="form-group">
-          <label for="confirmAdminPass">Repita</label>
-          <input type="password" id="confirmAdminPass" placeholder="Digite novamente" />
-        </div>
-        <p id="setupError" class="form-error" hidden></p>
-        <button type="button" class="btn-primary" onclick="submitNewPassword()">Salvar Senha e Entrar</button>
+        <p class="muted-note">Primeiro acesso: crie sua senha (mín. 6 caracteres).</p>
+        <form onsubmit="event.preventDefault(); submitNewPassword();">
+          <div class="form-group">
+            <label for="newAdminPass">Nova senha</label>
+            <input type="password" id="newAdminPass" placeholder="Mínimo 6 caracteres" />
+          </div>
+          <div class="form-group">
+            <label for="confirmAdminPass">Repita</label>
+            <input type="password" id="confirmAdminPass" placeholder="Digite novamente" />
+          </div>
+          <p id="setupError" class="form-error" hidden></p>
+          <button type="submit" class="btn-primary">Salvar Senha e Entrar</button>
+        </form>
       </div>
 
       <div id="loginPasswordView" hidden>
         <h3>Entrar no Painel</h3>
         <p class="muted-note">Digite a senha de administrador.</p>
-        <div class="form-group">
-          <label for="adminPassInput">Senha</label>
-          <input type="password" id="adminPassInput" placeholder="Sua senha" />
-        </div>
-        <p id="loginError" class="form-error" hidden>Senha incorreta.</p>
-        <button type="button" class="btn-primary" onclick="submitAdminLogin()">Entrar</button>
+        <form onsubmit="event.preventDefault(); submitAdminLogin();">
+          <div class="form-group">
+            <label for="adminPassInput">Senha</label>
+            <input type="password" id="adminPassInput" placeholder="Sua senha" />
+          </div>
+          <p id="loginError" class="form-error" hidden>Senha incorreta.</p>
+          <button type="submit" class="btn-primary">Entrar</button>
+        </form>
         <button type="button" class="btn-link-subtle" onclick="forceCreateNewPassword()">Esqueci / Criar outra senha</button>
       </div>
     </div>
   </div>
 
   <!-- Modal Produto -->
-  <div class="overlay" id="productFormModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+  <div class="overlay" id="productFormModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" onclick="if(event.target===this) closeModal('productFormModal')">
     <div class="modal">
       <button type="button" class="modal-close" onclick="closeModal('productFormModal')" aria-label="Fechar">&times;</button>
       <h3 id="productModalTitle">Adicionar Nova Muda</h3>
@@ -1342,9 +1777,17 @@
         </div>
       </div>
       <div class="form-group">
-        <label for="prodImageFile">Foto (arquivo local) ou Link</label>
-        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom: 6px; background: #fff;" />
-        <input type="text" id="prodImage" placeholder="URL da imagem…" />
+        <label for="prodBloom">Estimativa de floração (opcional)</label>
+        <input type="text" id="prodBloom" placeholder="Ex: 2 a 3 anos" />
+      </div>
+      <div class="form-group">
+        <label for="prodImageFile">Foto principal (arquivo ou link)</label>
+        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom: 6px; background: var(--bg-surface);" />
+        <input type="text" id="prodImage" placeholder="URL da imagem principal…" />
+      </div>
+      <div class="form-group">
+        <label for="prodExtraImages">Imagens extras (uma URL por linha, opcional)</label>
+        <textarea id="prodExtraImages" rows="2" placeholder="https://exemplo.com/foto2.jpg&#10;https://exemplo.com/foto3.jpg"></textarea>
       </div>
       <div class="form-group">
         <label for="prodDesc">Descrição *</label>
@@ -1354,8 +1797,49 @@
     </div>
   </div>
 
+  <!-- Modal Detalhe do Produto -->
+  <div class="overlay" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" onclick="if(event.target===this) closeModal('productDetailModal')">
+    <div class="modal wide">
+      <button type="button" class="modal-close" onclick="closeModal('productDetailModal')" aria-label="Fechar">&times;</button>
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal Pedidos Admin -->
+  <div class="overlay" id="ordersAdminModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('ordersAdminModal')">
+    <div class="modal wide">
+      <button type="button" class="modal-close" onclick="closeModal('ordersAdminModal')" aria-label="Fechar">&times;</button>
+      <h3>Pedidos recebidos</h3>
+      <p class="muted-note">Pedidos finalizados neste navegador. Marque como atendido após responder no WhatsApp.</p>
+      <div id="ordersAdminContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal Cupons -->
+  <div class="overlay" id="couponsModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('couponsModal')">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeModal('couponsModal')" aria-label="Fechar">&times;</button>
+      <h3>Cupons de desconto</h3>
+      <p class="muted-note">Cadastre cupons percentuais que os clientes podem aplicar no carrinho.</p>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="newCouponCode">Código *</label>
+          <input type="text" id="newCouponCode" placeholder="BEMVINDO10" style="text-transform: uppercase;" />
+        </div>
+        <div class="form-group">
+          <label for="newCouponDiscount">Desconto (%) *</label>
+          <input type="number" id="newCouponDiscount" min="1" max="90" step="1" placeholder="10" />
+        </div>
+      </div>
+      <button type="button" class="btn-primary" onclick="createCoupon()">Adicionar Cupom</button>
+
+      <div id="couponsListBox" style="margin-top: 1rem;"></div>
+    </div>
+  </div>
+
   <!-- Modal Privacidade -->
-  <div class="overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" onclick="if(event.target===this) closeModal('privacyModal')">
     <div class="modal">
       <button type="button" class="modal-close" onclick="closeModal('privacyModal')" aria-label="Fechar">&times;</button>
       <h3 id="privacyTitle">Política de Privacidade</h3>
@@ -1383,12 +1867,30 @@
       <div class="cart-items" id="cartItemsContainer"></div>
 
       <div class="cart-footer">
-        <div class="form-group">
-          <label for="clientCity">Sua Cidade / CEP</label>
-          <input type="text" id="clientCity" placeholder="Ex: Ipatinga - MG" />
+        <div class="coupon-row" id="guestLocationRow">
+          <input type="text" id="guestCityCep" placeholder="SUA CIDADE OU CEP (OPCIONAL)" oninput="renderCart()" />
+        </div>
+
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="CUPOM DE DESCONTO" style="text-transform: uppercase;" />
+          <button type="button" onclick="applyCoupon()">Aplicar</button>
+        </div>
+        <p class="coupon-feedback" id="couponFeedback" hidden></p>
+
+        <div class="cart-subtotal">
+          <span>Subtotal:</span>
+          <span id="cartSubtotalValue">R$ 0,00</span>
+        </div>
+        <div class="cart-discount" id="cartDiscountRow" hidden>
+          <span>Desconto (<span id="cartDiscountPercent">0</span>%):</span>
+          <span id="cartDiscountValue">-R$ 0,00</span>
+        </div>
+        <div class="cart-shipping-row" id="cartShippingRow" hidden>
+          <span>Frete estimado:</span>
+          <span id="cartShippingValue">R$ 0,00</span>
         </div>
         <div class="cart-total">
-          <span>Total estimado:</span>
+          <span>Total:</span>
           <span id="cartTotalValue">R$ 0,00</span>
         </div>
         <p class="free-shipping-note" id="freeShippingNote" hidden></p>
@@ -1400,7 +1902,6 @@
   </div>
 
   <input type="file" id="importFileInput" accept="application/json" style="display: none;" />
-
   <script>
     /* ============================================================
        CONFIG
@@ -1411,7 +1912,8 @@
       instagramUrl: "https://www.instagram.com/mudasjacarandmimoso/",
       freeShippingThreshold: 250.00,
       sessionHours: 24,
-      maxImageSizeMB: 2
+      maxImageSizeMB: 2,
+      schemaVersion: 5
     };
 
     if (!/^\d{12,15}$/.test(CONFIG.whatsappNumber)) {
@@ -1419,35 +1921,40 @@
     }
 
     /* ============================================================
-       STORAGE
+       STORAGE + MIGRAÇÃO DE SCHEMA
        ============================================================ */
     const memoryFallback = {};
-
     const Storage = {
-      set(key, val) {
-        try { localStorage.setItem(key, val); }
-        catch (err) { memoryFallback[key] = val; }
+      set(k, v) { try { localStorage.setItem(k, v); } catch { memoryFallback[k] = v; } },
+      get(k) { try { return localStorage.getItem(k); } catch { return memoryFallback[k] ?? null; } },
+      remove(k) { try { localStorage.removeItem(k); } catch { delete memoryFallback[k]; } },
+      getJSON(k, fb) {
+        const raw = this.get(k);
+        if (!raw) return fb;
+        try { return JSON.parse(raw) ?? fb; }
+        catch { console.warn(`[Storage] JSON inválido em "${k}"`); return fb; }
       },
-      get(key) {
-        try { return localStorage.getItem(key); }
-        catch (err) { return memoryFallback[key] ?? null; }
-      },
-      remove(key) {
-        try { localStorage.removeItem(key); }
-        catch (err) { delete memoryFallback[key]; }
-      },
-      getJSON(key, fallback) {
-        const raw = this.get(key);
-        if (!raw) return fallback;
+      setJSON(k, v) { this.set(k, JSON.stringify(v)); }
+    };
+
+    function migrateSchema() {
+      const current = Number(Storage.get("mj_schema_version") || 0);
+      if (current >= CONFIG.schemaVersion) return;
+      Storage.set("mj_schema_version", String(CONFIG.schemaVersion));
+    }
+
+    /* ============================================================
+       LOG DE EVENTOS (erros/diagnóstico)
+       ============================================================ */
+    const EventLog = {
+      push(type, payload) {
         try {
-          const parsed = JSON.parse(raw);
-          return parsed ?? fallback;
-        } catch (err) {
-          console.warn(`[Storage] JSON inválido em "${key}" — usando fallback.`);
-          return fallback;
-        }
-      },
-      setJSON(key, val) { this.set(key, JSON.stringify(val)); }
+          const log = Storage.getJSON("mj_event_log", []);
+          log.push({ ts: new Date().toISOString(), type, payload });
+          if (log.length > 200) log.splice(0, log.length - 200);
+          Storage.setJSON("mj_event_log", log);
+        } catch {}
+      }
     };
 
     /* ============================================================
@@ -1468,13 +1975,26 @@
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
+
+    /* Hash SHA-256 com fallback para contextos não-seguros */
     async function hashPassword(password, salt = "mudas-jacaranda-v1") {
+      if (!crypto?.subtle) {
+        EventLog.push("hash_fallback", {});
+        let h = 0;
+        const s = salt + ":" + password;
+        for (let i = 0; i < s.length; i++) {
+          h = ((h << 5) - h) + s.charCodeAt(i);
+          h |= 0;
+        }
+        return "fallback_" + Math.abs(h).toString(16) + "_" + s.length;
+      }
       const enc = new TextEncoder();
       const data = enc.encode(salt + ":" + password);
       const buf = await crypto.subtle.digest("SHA-256", data);
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
+    /* Toasts */
     function showToast(message, type = "", duration = 3200) {
       const container = document.getElementById("toastContainer");
       if (!container) return;
@@ -1494,20 +2014,43 @@
       }, duration);
     }
 
-    function confirmDialog(message, onConfirm) {
-      if (window.confirm(message)) onConfirm();
+    function confirmDialog(msg, cb) { if (window.confirm(msg)) cb(); }
+
+    /* Validação inline */
+    function validateField(input, predicate, message) {
+      const parent = input.parentElement;
+      const existing = parent.querySelector(".field-error");
+      const ok = predicate(input.value);
+      if (ok) {
+        input.classList.remove("invalid");
+        if (existing) existing.remove();
+      } else {
+        input.classList.add("invalid");
+        if (!existing) {
+          const err = document.createElement("span");
+          err.className = "field-error";
+          err.textContent = message;
+          parent.appendChild(err);
+        }
+      }
+      return ok;
     }
 
+    /* Modais & Drawer */
     let openModalStack = [];
     function openModal(id) {
       const m = document.getElementById(id);
       if (!m) return;
       m.classList.add("active");
-      openModalStack.push(id);
-      const focusable = m.querySelector("input:not([type=hidden]), textarea, select, button:not(.modal-close)");
-      if (focusable) setTimeout(() => focusable.focus(), 30);
+      if (!openModalStack.includes(id)) openModalStack.push(id);
+      const f = m.querySelector("input:not([type=hidden]), textarea, select, button:not(.modal-close)");
+      if (f) setTimeout(() => f.focus(), 30);
     }
     function closeModal(id) {
+      if (id === "cartDrawer") {
+        toggleCart(false);
+        return;
+      }
       const m = document.getElementById(id);
       if (!m) return;
       m.classList.remove("active");
@@ -1516,6 +2059,11 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && openModalStack.length) {
         closeModal(openModalStack[openModalStack.length - 1]);
+      }
+      if (e.key === "/" &&
+          !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById("searchInput")?.focus();
       }
     });
 
@@ -1547,7 +2095,7 @@
     }
 
     /* ============================================================
-       FRETE
+       FRETE + VIACEP
        ============================================================ */
     const FREIGHT_TABLE = [
       { from: 30, to: 39, base: 20, deadline: "2 a 4 dias úteis" },
@@ -1558,7 +2106,6 @@
       { from: 80, to: 89, base: 45, deadline: "6 a 9 dias úteis" },
       { from: 90, to: 99, base: 48, deadline: "7 a 10 dias úteis" }
     ];
-
     function calculateFreightValue(cepDigits, subtotal = 0) {
       if (!cepDigits || cepDigits.length < 8) return null;
       if (CONFIG.freeShippingThreshold && subtotal >= CONFIG.freeShippingThreshold) {
@@ -1566,103 +2113,116 @@
       }
       const prefix = parseInt(cepDigits.substring(0, 2), 10);
       const row = FREIGHT_TABLE.find(r => prefix >= r.from && prefix <= r.to);
-      if (!row) return { value: 25, deadline: "5 a 8 dias úteis" };
-      return { value: row.base, deadline: row.deadline };
+      if (!row) return { value: 25, deadline: "5 a 8 dias úteis", free: false };
+      return { value: row.base, deadline: row.deadline, free: false };
     }
-
-    async function lookupCep(cepInputId, streetId, neighborhoodId, cityId, stateId) {
-      const cepInput = document.getElementById(cepInputId);
+    async function lookupCep(cepId, streetId, nbId, cityId, stateId) {
+      const cepInput = document.getElementById(cepId);
       if (!cepInput) return;
-      const status = document.getElementById(cepInputId + "Status");
+      const status = document.getElementById(cepId + "Status");
       const digits = onlyDigits(cepInput.value);
       if (digits.length !== 8) return;
 
-      if (status) { status.textContent = "🔍"; status.title = "Buscando CEP..."; }
+      if (status) { status.className = "cep-status loading"; status.textContent = ""; }
 
       try {
         const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
-        if (!res.ok) throw new Error("Erro HTTP");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-
         if (data.erro) {
-          if (status) { status.textContent = "❌"; status.title = "CEP não encontrado"; }
+          if (status) { status.className = "cep-status"; status.textContent = "❌"; status.title = "CEP não encontrado"; }
           return;
         }
-        if (streetId)       document.getElementById(streetId).value       = data.logradouro || "";
-        if (neighborhoodId) document.getElementById(neighborhoodId).value = data.bairro || "";
-        if (cityId)         document.getElementById(cityId).value         = data.localidade || "";
-        if (stateId)        document.getElementById(stateId).value        = data.uf || "";
-        if (status) { status.textContent = "✅"; status.title = "CEP encontrado"; }
-        showToast("Endereço preenchido pelo CEP!", "success", 2000);
+        if (streetId) document.getElementById(streetId).value = data.logradouro || "";
+        if (nbId)     document.getElementById(nbId).value     = data.bairro || "";
+        if (cityId)   document.getElementById(cityId).value   = data.localidade || "";
+        if (stateId)  document.getElementById(stateId).value  = data.uf || "";
+        if (status) { status.className = "cep-status"; status.textContent = "✅"; status.title = "CEP encontrado"; }
+        showToast("Endereço preenchido!", "success", 2000);
       } catch (err) {
-        if (status) { status.textContent = "⚠️"; status.title = "Falha ao consultar CEP"; }
-        console.warn("[ViaCEP] erro:", err);
+        EventLog.push("viacep_fail", { cep: digits, err: String(err) });
+        if (status) { status.className = "cep-status"; status.textContent = "⚠️"; status.title = "Falha ao consultar CEP"; }
       }
     }
-
     function calculateFreight() {
       const cep = document.getElementById("freightCep").value.trim();
-      const resultBox = document.getElementById("freightResultBox");
+      const box = document.getElementById("freightResultBox");
       const digits = onlyDigits(cep);
-
       if (digits.length !== 8) {
-        resultBox.innerHTML = `<div class="freight-result error">CEP inválido. Digite 8 números.</div>`;
+        box.innerHTML = `<div class="freight-result error">CEP inválido. Digite 8 números.</div>`;
         return;
       }
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
       const result = calculateFreightValue(digits, subtotal);
       const city = document.getElementById("freightCity").value.trim();
       if (!result) {
-        resultBox.innerHTML = `<div class="freight-result error">Não foi possível calcular o frete para este CEP.</div>`;
+        box.innerHTML = `<div class="freight-result error">Não foi possível calcular o frete.</div>`;
         return;
       }
       const label = result.free
         ? `<i class="fa-solid fa-gift" aria-hidden="true"></i> Frete GRÁTIS!`
         : `<i class="fa-solid fa-truck" aria-hidden="true"></i> Frete estimado: ${formatBRL(result.value)}`;
-      resultBox.innerHTML = `
+      box.innerHTML = `
         <div class="freight-result">
           ${label}
           <small>Prazo: ${result.deadline}${city ? " • Destino: " + escapeHtml(city) : ""}</small>
           <small>Valor base por faixa de CEP. Pode variar conforme volume e região.</small>
-        </div>
-      `;
+        </div>`;
     }
 
     /* ============================================================
-       PRODUTOS
+       PRODUTOS + GALERIA + DEEP LINK + PREÇO HISTÓRICO
        ============================================================ */
     const DEFAULT_PRODUCTS = [
       {
         id: 1,
         name: "Muda Jacarandá-Mimoso Jovem (40cm a 60cm)",
         badge: "Ideal para Cultivo",
-        price: 25.00,
-        stock: 30,
+        price: 25.00, stock: 30,
+        bloomEstimate: "3 a 4 anos",
         image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
+        images: [],
         desc: "Muda vigorosa com sistema radicular bem formado, pronta para transplantio em jardins ou vasos grandes."
       },
       {
         id: 2,
         name: "Muda Jacarandá-Mimoso Padrão (80cm a 1,10m)",
         badge: "Mais Vendida",
-        price: 45.00,
-        stock: 18,
+        price: 45.00, stock: 18,
+        bloomEstimate: "2 a 3 anos",
         image: "https://images.unsplash.com/photo-1604762524889-3e2fcc145683?auto=format&fit=crop&w=800&q=80",
+        images: [],
         desc: "Porte intermediário ideal para paisagismo residencial, calçadas amplas e sítios. Floração roxa exuberante."
       },
       {
         id: 3,
         name: "Kit Paisagismo — 5 Mudas de Jacarandá-Mimoso",
         badge: "Melhor Custo-Benefício",
-        price: 110.00,
-        stock: 8,
+        price: 110.00, stock: 8,
+        bloomEstimate: "2 a 4 anos",
         image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+        images: [],
         desc: "Conjunto com 5 mudas selecionadas (50cm a 70cm) para formação de alamedas, chácaras e arborização."
       }
     ];
 
     let products = Storage.getJSON("mj_products_v4", null) || DEFAULT_PRODUCTS;
+
     function saveProducts() { Storage.setJSON("mj_products_v4", products); }
+
+    function getProductImages(prod) {
+      const list = [];
+      if (prod.image) list.push(prod.image);
+      if (Array.isArray(prod.images)) list.push(...prod.images);
+      return list.length ? list : [];
+    }
+
+    function logPriceChange(prodId, oldPrice, newPrice) {
+      if (oldPrice === newPrice) return;
+      const history = Storage.getJSON("mj_price_history", []);
+      history.push({ prodId, oldPrice, newPrice, ts: new Date().toISOString() });
+      Storage.setJSON("mj_price_history", history);
+    }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
@@ -1678,19 +2238,29 @@
         const stock = Number(prod.stock ?? 0);
         const isOut = stock <= 0;
         const isLow = stock > 0 && stock <= 5;
+        const lastOne = stock === 1;
+        const imgs = getProductImages(prod);
 
         let stockTag = `<span class="stock-tag"><i class="fa-solid fa-check" aria-hidden="true"></i> ${stock} un.</span>`;
         if (isOut) stockTag = `<span class="stock-tag empty"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Esgotado</span>`;
+        else if (lastOne) stockTag = `<span class="stock-tag low"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Só resta 1!</span>`;
         else if (isLow) stockTag = `<span class="stock-tag low"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Últimas ${stock} un.</span>`;
+
+        const badgeHtml = lastOne
+          ? `<span class="product-badge last-units">Só resta 1!</span>`
+          : (prod.badge ? `<span class="product-badge">${escapeHtml(prod.badge)}</span>` : "");
 
         const card = document.createElement("div");
         card.className = "product-card";
+        card.dataset.prodId = prod.id;
         card.innerHTML = `
           <div class="product-img-wrap">
-            ${prod.badge ? `<span class="product-badge">${escapeHtml(prod.badge)}</span>` : ""}
+            ${badgeHtml}
             <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" loading="lazy"
+                 onclick="openProductDetail(${prod.id})"
                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 300&quot;><rect width=&quot;400&quot; height=&quot;300&quot; fill=&quot;%23F2EDF9&quot;/><text x=&quot;200&quot; y=&quot;155&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;%235A5463&quot;>Imagem indisponível</text></svg>')">
             ${isOut ? `<div class="sold-out-overlay">Esgotado</div>` : ""}
+            ${imgs.length > 1 ? `<span class="img-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ""}
           </div>
           <div class="product-body">
             <h4 class="product-title">${escapeHtml(prod.name)}</h4>
@@ -1708,13 +2278,16 @@
                   <i class="fa-solid fa-bolt" aria-hidden="true"></i> Comprar
                 </button>
               </div>
+              <button type="button" class="btn-detail-link" onclick="openProductDetail(${prod.id})">
+                Ver detalhes
+              </button>
               <div class="admin-card-panel">
                 <div class="stock-quick-control">
                   <span>Estoque:</span>
                   <div class="stock-steppers">
-                    <button type="button" class="stock-step-btn" onclick="adjustStock(${prod.id}, -1)" aria-label="Diminuir estoque">-</button>
+                    <button type="button" class="stock-step-btn" onclick="adjustStock(${prod.id}, -1)">-</button>
                     <span style="min-width: 28px; text-align: center;">${stock}</span>
-                    <button type="button" class="stock-step-btn" onclick="adjustStock(${prod.id}, 1)" aria-label="Aumentar estoque">+</button>
+                    <button type="button" class="stock-step-btn" onclick="adjustStock(${prod.id}, 1)">+</button>
                   </div>
                 </div>
                 <div class="admin-card-buttons">
@@ -1731,45 +2304,188 @@
         `;
         grid.appendChild(card);
       });
+
+      const params = new URLSearchParams(location.search);
+      const deepId = Number(params.get("produto"));
+      if (deepId) {
+        setTimeout(() => {
+          const el = document.querySelector(`[data-prod-id="${deepId}"]`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("highlight");
+            setTimeout(() => el.classList.remove("highlight"), 2500);
+          }
+        }, 100);
+      }
     }
 
+    /* ---------- Modal de Detalhe ---------- */
+    let detailGallery = { images: [], current: 0, prodId: null };
+
+    function openProductDetail(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      detailGallery = {
+        images: getProductImages(prod),
+        current: 0,
+        prodId: id
+      };
+      renderDetailModal();
+      openModal("productDetailModal");
+    }
+
+    function renderDetailModal() {
+      const prod = products.find(p => p.id === detailGallery.prodId);
+      if (!prod) return;
+      const box = document.getElementById("productDetailContent");
+      const imgs = detailGallery.images;
+      const stock = Number(prod.stock ?? 0);
+      const isOut = stock <= 0;
+
+      const galleryHtml = imgs.length ? `
+        <div class="gallery-main">
+          <img id="detailMainImg" src="${escapeHtml(imgs[detailGallery.current])}" alt="${escapeHtml(prod.name)}">
+          ${imgs.length > 1 ? `
+            <button type="button" class="gallery-arrow prev" onclick="galleryNav(-1)" ${detailGallery.current === 0 ? "disabled" : ""}>
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="gallery-arrow next" onclick="galleryNav(1)" ${detailGallery.current === imgs.length - 1 ? "disabled" : ""}>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>` : ""}
+        </div>
+        ${imgs.length > 1 ? `
+          <div class="gallery-thumbs">
+            ${imgs.map((url, i) => `
+              <div class="gallery-thumb ${i === detailGallery.current ? "active" : ""}" onclick="galleryGo(${i})">
+                <img src="${escapeHtml(url)}" alt="Foto ${i+1}">
+              </div>`).join("")}
+          </div>` : ""}
+      ` : "";
+
+      const specsHtml = `
+        <div class="detail-specs">
+          <div><strong>Porte:</strong> ${escapeHtml(prod.name)}</div>
+          <div><strong>Preço:</strong> ${formatBRL(prod.price)}</div>
+          <div><strong>Estoque:</strong> ${isOut ? "Esgotado" : stock + " un."}</div>
+          <div><strong>Floração:</strong> ${escapeHtml(prod.bloomEstimate || "Não informado")}</div>
+        </div>
+      `;
+
+      box.innerHTML = `
+        <h3 id="detailTitle">${escapeHtml(prod.name)}</h3>
+        <p class="muted-note">${escapeHtml(prod.desc)}</p>
+        ${galleryHtml}
+        ${specsHtml}
+        <div class="detail-actions">
+          <button type="button" class="btn-add" onclick="addToCart(${prod.id}); closeModal('productDetailModal')" ${isOut ? "disabled" : ""}>
+            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Adicionar ao carrinho
+          </button>
+          <button type="button" class="btn-buy-now" onclick="askSpecificProduct(${prod.id})" ${isOut ? "disabled" : ""}>
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Perguntar no WhatsApp
+          </button>
+        </div>
+      `;
+    }
+
+    function galleryNav(delta) {
+      const n = detailGallery.images.length;
+      if (!n) return;
+      const next = detailGallery.current + delta;
+      if (next < 0 || next >= n) return;
+      detailGallery.current = next;
+      renderDetailModal();
+    }
+    function galleryGo(index) {
+      detailGallery.current = index;
+      renderDetailModal();
+    }
+
+    function askSpecificProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const msg = `Olá, *Mudas Jacarandá*! 💜🌳\nTenho interesse nesta muda:\n• *${prod.name}* (${formatBRL(prod.price)})\nPode me dar mais informações?`;
+      openWhatsApp(msg);
+    }
+
+    /* ---------- Filtros/ordenação ---------- */
     function getFilteredProducts() {
       const search = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
       const sort = document.getElementById("sortSelect")?.value || "default";
       const stockFilter = document.getElementById("stockFilter")?.value || "all";
 
       let list = products.slice();
-
       if (search) {
         list = list.filter(p =>
           (p.name || "").toLowerCase().includes(search) ||
           (p.desc || "").toLowerCase().includes(search)
         );
       }
-      if (stockFilter === "available") {
-        list = list.filter(p => Number(p.stock ?? 0) > 0);
-      } else if (stockFilter === "low") {
+      if (stockFilter === "available") list = list.filter(p => Number(p.stock ?? 0) > 0);
+      else if (stockFilter === "low") {
         list = list.filter(p => { const n = Number(p.stock ?? 0); return n > 0 && n <= 5; });
       }
-
       if (sort === "price-asc")       list.sort((a, b) => a.price - b.price);
       else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
       else if (sort === "name-asc")   list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
       return list;
     }
-    function applyFilters() { renderProducts(); }
+    function applyFilters() {
+      renderProducts();
+      saveFilterState();
+    }
+    function saveFilterState() {
+      Storage.setJSON("mj_filters", {
+        search: document.getElementById("searchInput")?.value || "",
+        sort: document.getElementById("sortSelect")?.value || "default",
+        stock: document.getElementById("stockFilter")?.value || "all"
+      });
+    }
+    function restoreFilterState() {
+      const f = Storage.getJSON("mj_filters", null);
+      if (!f) return;
+      if (document.getElementById("searchInput")) document.getElementById("searchInput").value = f.search || "";
+      if (document.getElementById("sortSelect")) document.getElementById("sortSelect").value = f.sort || "default";
+      if (document.getElementById("stockFilter")) document.getElementById("stockFilter").value = f.stock || "all";
+    }
 
+    /* ---------- Voz (Web Speech API) ---------- */
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Busca por voz não suportada neste navegador.", "warn"); return; }
+      const rec = new SR();
+      rec.lang = "pt-BR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      const btn = document.getElementById("voiceSearchBtn");
+      btn.classList.add("recording");
+
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript;
+        const input = document.getElementById("searchInput");
+        input.value = text;
+        applyFilters();
+        showToast(`Busca: "${text}"`, "success", 2000);
+      };
+      rec.onerror = e => {
+        showToast("Não foi possível captar o áudio.", "error");
+        EventLog.push("voice_fail", { err: e.error });
+      };
+      rec.onend = () => btn.classList.remove("recording");
+      rec.start();
+    }
+
+    /* ---------- Stats admin ---------- */
     function updateAdminStats() {
       const modelsEl = document.getElementById("statTotalModels");
       const unitsEl = document.getElementById("statTotalUnits");
       const lowEl = document.getElementById("statLowStock");
-      if (!modelsEl || !unitsEl || !lowEl) return;
+      if (!modelsEl) return;
       modelsEl.textContent = products.length;
       const totalUnits = products.reduce((s, p) => s + Number(p.stock ?? 0), 0);
       unitsEl.textContent = `${totalUnits} un.`;
-      const lowOrEmpty = products.filter(p => Number(p.stock ?? 0) <= 5).length;
-      lowEl.textContent = lowOrEmpty;
+      lowEl.textContent = products.filter(p => Number(p.stock ?? 0) <= 5).length;
+      updatePendingOrdersBadge();
     }
 
     function adjustStock(id, delta) {
@@ -1784,17 +2500,18 @@
     function openProductModal(productId = null) {
       const fileInput = document.getElementById("prodImageFile");
       if (fileInput) fileInput.value = "";
-
       if (productId) {
         const prod = products.find(p => p.id === productId);
         if (!prod) return;
-        document.getElementById("productModalTitle").textContent = "Editar Muda e Estoque";
+        document.getElementById("productModalTitle").textContent = "Editar Muda";
         document.getElementById("prodId").value = prod.id;
         document.getElementById("prodName").value = prod.name;
         document.getElementById("prodBadge").value = prod.badge || "";
         document.getElementById("prodPrice").value = prod.price;
         document.getElementById("prodStock").value = prod.stock ?? 0;
+        document.getElementById("prodBloom").value = prod.bloomEstimate || "";
         document.getElementById("prodImage").value = prod.image;
+        document.getElementById("prodExtraImages").value = (prod.images || []).join("\n");
         document.getElementById("prodDesc").value = prod.desc;
       } else {
         document.getElementById("productModalTitle").textContent = "Adicionar Nova Muda";
@@ -1803,7 +2520,9 @@
         document.getElementById("prodBadge").value = "";
         document.getElementById("prodPrice").value = "";
         document.getElementById("prodStock").value = 10;
+        document.getElementById("prodBloom").value = "";
         document.getElementById("prodImage").value = "";
+        document.getElementById("prodExtraImages").value = "";
         document.getElementById("prodDesc").value = "";
       }
       openModal("productFormModal");
@@ -1814,7 +2533,7 @@
       if (!file) return;
       const maxBytes = (CONFIG.maxImageSizeMB || 2) * 1024 * 1024;
       if (file.size > maxBytes) {
-        showToast(`Imagem muito grande (máx. ${CONFIG.maxImageSizeMB || 2}MB).`, "warn");
+        showToast(`Imagem muito grande (máx. ${CONFIG.maxImageSizeMB}MB).`, "warn");
         e.target.value = "";
         return;
       }
@@ -1831,16 +2550,26 @@
       const image = document.getElementById("prodImage").value.trim();
       const desc = document.getElementById("prodDesc").value.trim();
       const badge = document.getElementById("prodBadge").value.trim();
+      const bloomEstimate = document.getElementById("prodBloom").value.trim();
+      const extraRaw = document.getElementById("prodExtraImages").value.trim();
+      const images = extraRaw ? extraRaw.split("\n").map(s => s.trim()).filter(Boolean) : [];
 
       if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0 || !image || !desc) {
         showToast("Preencha nome, preço, estoque, imagem e descrição corretamente.", "error");
         return;
       }
-      const data = { id: idVal ? Number(idVal) : Date.now(), name, badge, price, stock, image, desc };
+
+      const data = {
+        id: idVal ? Number(idVal) : Date.now(),
+        name, badge, price, stock, bloomEstimate, image, images, desc
+      };
 
       if (idVal) {
         const idx = products.findIndex(p => p.id === Number(idVal));
-        if (idx !== -1) products[idx] = data;
+        if (idx !== -1) {
+          logPriceChange(Number(idVal), products[idx].price, price);
+          products[idx] = data;
+        }
       } else {
         products.push(data);
       }
@@ -1859,6 +2588,87 @@
         syncCartWithStock();
         showToast("Produto removido.", "success");
       });
+    }
+
+    /* ============================================================
+       CUPONS
+       ============================================================ */
+    let coupons = Storage.getJSON("mj_coupons", []);
+    let appliedCoupon = null;
+
+    function saveCoupons() { Storage.setJSON("mj_coupons", coupons); }
+
+    function openCouponsModal() {
+      renderCouponsList();
+      openModal("couponsModal");
+    }
+
+    function renderCouponsList() {
+      const box = document.getElementById("couponsListBox");
+      if (!coupons.length) {
+        box.innerHTML = `<p class="muted-note">Nenhum cupom cadastrado.</p>`;
+        return;
+      }
+      box.innerHTML = coupons.map((c, i) => `
+        <div class="address-card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>${escapeHtml(c.code)}</strong> — ${c.discount}% off
+          </div>
+          <button type="button" class="btn-del-card" style="flex:0; padding: 6px 12px;" onclick="deleteCoupon(${i})">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function createCoupon() {
+      const code = document.getElementById("newCouponCode").value.trim().toUpperCase();
+      const discount = parseInt(document.getElementById("newCouponDiscount").value, 10);
+      if (!code || !discount || discount <= 0 || discount > 90) {
+        showToast("Preencha código e desconto (1–90%).", "error");
+        return;
+      }
+      if (coupons.some(c => c.code === code)) {
+        showToast("Cupom já existe.", "warn");
+        return;
+      }
+      coupons.push({ code, discount });
+      saveCoupons();
+      document.getElementById("newCouponCode").value = "";
+      document.getElementById("newCouponDiscount").value = "";
+      renderCouponsList();
+      showToast(`Cupom ${code} criado!`, "success");
+    }
+
+    function deleteCoupon(i) {
+      confirmDialog("Excluir este cupom?", () => {
+        coupons.splice(i, 1);
+        saveCoupons();
+        renderCouponsList();
+      });
+    }
+
+    function applyCoupon() {
+      const input = document.getElementById("couponInput");
+      const feedback = document.getElementById("couponFeedback");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) return;
+
+      const found = coupons.find(c => c.code === code);
+      if (!found) {
+        feedback.hidden = false;
+        feedback.className = "coupon-feedback err";
+        feedback.textContent = "Cupom inválido.";
+        appliedCoupon = null;
+        renderCart();
+        return;
+      }
+      appliedCoupon = found;
+      feedback.hidden = false;
+      feedback.className = "coupon-feedback ok";
+      feedback.textContent = `Cupom aplicado: ${found.discount}% off`;
+      renderCart();
     }
 
     /* ============================================================
@@ -1884,10 +2694,7 @@
       if (!prod || prod.stock <= 0) return;
       const item = cart.find(c => c.id === id);
       if (item) {
-        if (item.qty >= prod.stock) {
-          showToast(`Máximo em estoque: ${prod.stock} un.`, "warn");
-          return;
-        }
+        if (item.qty >= prod.stock) { showToast(`Máximo em estoque: ${prod.stock} un.`, "warn"); return; }
         item.qty += 1;
       } else {
         cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
@@ -1911,7 +2718,6 @@
       saveCart();
       renderCart();
     }
-
     function removeFromCart(id) {
       cart = cart.filter(c => c.id !== id);
       saveCart();
@@ -1922,20 +2728,61 @@
     function renderCart() {
       const box = document.getElementById("cartItemsContainer");
       const count = document.getElementById("cartCount");
+      const subtotalEl = document.getElementById("cartSubtotalValue");
       const totalEl = document.getElementById("cartTotalValue");
+      const discountRow = document.getElementById("cartDiscountRow");
+      const discountPct = document.getElementById("cartDiscountPercent");
+      const discountVal = document.getElementById("cartDiscountValue");
+      const shippingRow = document.getElementById("cartShippingRow");
+      const shippingVal = document.getElementById("cartShippingValue");
       const freeNote = document.getElementById("freeShippingNote");
+      const guestRow = document.getElementById("guestLocationRow");
 
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      // Mostra campo rápido de Cidade/CEP só se o cliente não tiver endereço salvo
+      if (guestRow) {
+        guestRow.hidden = Boolean(currentClient && currentClient.address);
+      }
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discountFactor = appliedCoupon ? (1 - appliedCoupon.discount / 100) : 1;
+      const discountedSubtotal = subtotal * discountFactor;
+
+      let shippingCost = 0;
+      let hasShipping = false;
+
+      if (cart.length > 0 && currentClient && currentClient.address) {
+        const freight = calculateFreightValue(onlyDigits(currentClient.address.cep), discountedSubtotal);
+        if (freight) {
+          hasShipping = true;
+          shippingCost = freight.value;
+          shippingRow.hidden = false;
+          shippingVal.textContent = freight.free ? "GRÁTIS" : formatBRL(freight.value);
+        }
+      } else {
+        shippingRow.hidden = true;
+      }
+
+      const total = discountedSubtotal + shippingCost;
+
       count.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      subtotalEl.textContent = formatBRL(subtotal);
       totalEl.textContent = formatBRL(total);
 
+      if (appliedCoupon) {
+        discountRow.hidden = false;
+        discountPct.textContent = appliedCoupon.discount;
+        discountVal.textContent = "-" + formatBRL(subtotal - discountedSubtotal);
+      } else {
+        discountRow.hidden = true;
+      }
+
       if (CONFIG.freeShippingThreshold) {
-        if (total >= CONFIG.freeShippingThreshold) {
+        if (discountedSubtotal >= CONFIG.freeShippingThreshold) {
           freeNote.hidden = false;
           freeNote.textContent = "🎉 Você ganhou frete grátis!";
-        } else if (total > 0) {
+        } else if (discountedSubtotal > 0) {
           freeNote.hidden = false;
-          const falta = CONFIG.freeShippingThreshold - total;
+          const falta = CONFIG.freeShippingThreshold - discountedSubtotal;
           freeNote.textContent = `Faltam ${formatBRL(falta)} para frete grátis`;
         } else {
           freeNote.hidden = true;
@@ -1959,11 +2806,11 @@
             </div>
             <div class="cart-item-actions">
               <div class="qty-controls">
-                <button type="button" class="qty-btn" onclick="updateQty(${i.id}, -1)" aria-label="Diminuir">-</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${i.id}, -1)">-</button>
                 <span style="font-weight: 700;">${i.qty}</span>
-                <button type="button" class="qty-btn" onclick="updateQty(${i.id}, 1)" aria-label="Aumentar">+</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${i.id}, 1)">+</button>
               </div>
-              <button type="button" class="cart-remove-btn" onclick="removeFromCart(${i.id})" aria-label="Remover item">
+              <button type="button" class="cart-remove-btn" onclick="removeFromCart(${i.id})">
                 <i class="fa-solid fa-trash" aria-hidden="true"></i>
               </button>
             </div>
@@ -1975,18 +2822,40 @@
     function toggleCart(open) {
       const drawer = document.getElementById("cartDrawer");
       drawer.classList.toggle("active", open);
-      if (open) openModalStack.push("cartDrawer");
-      else openModalStack = openModalStack.filter(x => x !== "cartDrawer");
+      if (open) {
+        if (!openModalStack.includes("cartDrawer")) openModalStack.push("cartDrawer");
+      } else {
+        openModalStack = openModalStack.filter(x => x !== "cartDrawer");
+      }
+    }
+
+    function openWhatsApp(msg) {
+      const link = document.createElement("a");
+      link.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     }
 
     function checkoutWhatsApp() {
       if (!cart.length) { showToast("Adicione uma muda ao carrinho primeiro.", "warn"); return; }
 
-      const city = document.getElementById("clientCity").value.trim();
+      const guestCityCep = document.getElementById("guestCityCep")?.value.trim() || "";
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discountFactor = appliedCoupon ? (1 - appliedCoupon.discount / 100) : 1;
+      const total = subtotal * discountFactor;
+      let finalTotal = total;
+
       const list = cart.map(i => `• ${i.qty}x ${i.name} — ${formatBRL(i.price * i.qty)}`).join("\n");
       let msg = `Olá, *Mudas Jacarandá*! 🌱💜\nPedido:\n\n${list}\n\n*Subtotal:* ${formatBRL(subtotal)}`;
-      if (city) msg += `\n*Cidade/CEP:* ${escapeHtml(city)}`;
+      if (appliedCoupon) {
+        msg += `\n*Cupom:* ${appliedCoupon.code} (${appliedCoupon.discount}% off)`;
+        msg += `\n*Total com desconto:* ${formatBRL(total)}`;
+      } else {
+        msg += `\n*Total:* ${formatBRL(total)}`;
+      }
 
       if (currentClient && currentClient.address) {
         const addr = currentClient.address;
@@ -1994,12 +2863,14 @@
         if (addr.complement) msg += `\nComplemento: ${addr.complement}`;
         if (addr.reference) msg += `\nReferência: ${addr.reference}`;
 
-        const freight = calculateFreightValue(onlyDigits(addr.cep), subtotal);
+        const freight = calculateFreightValue(onlyDigits(addr.cep), total);
         if (freight) {
-          const totalWithFreight = subtotal + freight.value;
+          finalTotal = total + freight.value;
           msg += `\n\n*Frete estimado:* ${freight.free ? "GRÁTIS" : formatBRL(freight.value)} (${freight.deadline})`;
-          msg += `\n*Total com frete:* ${formatBRL(totalWithFreight)}`;
+          msg += `\n*Total com frete:* ${formatBRL(finalTotal)}`;
         }
+      } else if (guestCityCep) {
+        msg += `\n*Cidade/CEP:* ${guestCityCep}`;
       }
 
       const stockErrors = [];
@@ -2009,7 +2880,6 @@
         if (Number(prod.stock) < item.qty) stockErrors.push(prod.name);
         else prod.stock = Number(prod.stock) - item.qty;
       });
-
       if (stockErrors.length) {
         showToast("Estoque insuficiente para: " + stockErrors.join(", "), "error", 5000);
         return;
@@ -2017,36 +2887,127 @@
 
       saveProducts();
       renderProducts();
-      if (currentClient) registerOrder(msg, subtotal, cart.slice());
+
+      if (currentClient) registerOrder(msg, finalTotal, cart.slice(), appliedCoupon);
 
       cart = [];
+      appliedCoupon = null;
+      document.getElementById("couponInput").value = "";
+      document.getElementById("couponFeedback").hidden = true;
       saveCart();
       renderCart();
-
-      const link = document.createElement("a");
-      link.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      link.target = "_blank";
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
+      openWhatsApp(msg);
       toggleCart(false);
       showToast("Pedido enviado ao WhatsApp!", "success");
     }
 
-    function registerOrder(message, total, itemsSnapshot) {
+    function registerOrder(message, total, itemsSnapshot, coupon) {
       if (!currentClient) return;
       const orders = Storage.getJSON("mj_orders_v2", []);
       orders.push({
+        id: Date.now(),
         username: currentClient.username,
         date: new Date().toISOString(),
         items: itemsSnapshot.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
         total,
+        coupon: coupon ? coupon.code : null,
+        status: "novo",
         message
       });
       Storage.setJSON("mj_orders_v2", orders);
       renderOrders();
+      updatePendingOrdersBadge();
+    }
+
+    /* ============================================================
+       PEDIDOS (cliente + admin)
+       ============================================================ */
+    function renderOrders() {
+      const box = document.getElementById("ordersListBox");
+      if (!box || !currentClient) return;
+      const all = Storage.getJSON("mj_orders_v2", []).filter(o => o.username === currentClient.username);
+      if (!all.length) {
+        box.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem;">Nenhum pedido registrado ainda.</p>`;
+        return;
+      }
+      box.innerHTML = all.slice().reverse().map(o => {
+        const date = new Date(o.date).toLocaleString("pt-BR");
+        const items = o.items.map(i => `${i.qty}x ${escapeHtml(i.name)}`).join(", ");
+        const status = o.status === "atendido"
+          ? `<span class="order-status-tag atendido">Atendido</span>`
+          : `<span class="order-status-tag novo">Aguardando</span>`;
+        return `
+          <div class="address-card">
+            <strong>Pedido em ${date}</strong> ${status}<br/>
+            Itens: ${items}<br/>
+            Total: ${formatBRL(o.total)}
+            ${o.coupon ? `<br/>Cupom: ${escapeHtml(o.coupon)}` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updatePendingOrdersBadge() {
+      const badge = document.getElementById("pendingOrdersBadge");
+      if (!badge) return;
+      const orders = Storage.getJSON("mj_orders_v2", []);
+      const pending = orders.filter(o => o.status === "novo").length;
+      if (pending > 0) {
+        badge.hidden = false;
+        badge.textContent = pending;
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    function openOrdersAdminModal() {
+      renderAdminOrders();
+      openModal("ordersAdminModal");
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById("ordersAdminContent");
+      const orders = Storage.getJSON("mj_orders_v2", []);
+      if (!orders.length) {
+        box.innerHTML = `<p class="muted-note">Nenhum pedido registrado.</p>`;
+        return;
+      }
+      const rows = orders.slice().reverse().map(o => {
+        const date = new Date(o.date).toLocaleString("pt-BR");
+        const items = o.items.map(i => `${i.qty}x ${escapeHtml(i.name)}`).join("<br/>");
+        const statusTag = o.status === "atendido"
+          ? `<span class="order-status-tag atendido">Atendido</span>`
+          : `<span class="order-status-tag novo">Novo</span>`;
+        return `
+          <tr class="${o.status === "novo" ? "new-order" : ""}">
+            <td>${date}</td>
+            <td><strong>${escapeHtml(o.username)}</strong></td>
+            <td>${items}</td>
+            <td>${formatBRL(o.total)}</td>
+            <td>${statusTag}${o.status === "novo" ? `<br/><button type="button" class="order-btn mark-done" onclick="markOrderDone(${o.id})">Marcar atendido</button>` : ""}</td>
+          </tr>
+        `;
+      }).join("");
+      box.innerHTML = `
+        <table class="orders-table">
+          <thead>
+            <tr><th>Data</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function markOrderDone(orderId) {
+      const orders = Storage.getJSON("mj_orders_v2", []);
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      orders[idx].status = "atendido";
+      Storage.setJSON("mj_orders_v2", orders);
+      renderAdminOrders();
+      updatePendingOrdersBadge();
+      renderOrders();
+      showToast("Pedido marcado como atendido.", "success");
     }
 
     /* ============================================================
@@ -2055,10 +3016,9 @@
     let currentClient = null;
 
     function getClients() { return Storage.getJSON("mj_clients_v2", {}); }
-    function saveClients(clients) { Storage.setJSON("mj_clients_v2", clients); }
-
-    function setCurrentClientUsername(username) {
-      if (username) Storage.setJSON("mj_current_client", { username, ts: Date.now() });
+    function saveClients(c) { Storage.setJSON("mj_clients_v2", c); }
+    function setCurrentClientUsername(u) {
+      if (u) Storage.setJSON("mj_current_client", { username: u, ts: Date.now() });
       else Storage.remove("mj_current_client");
     }
 
@@ -2073,22 +3033,20 @@
       currentClient = { username: raw.username, ...client };
       applyClientUI();
     }
-
     function applyClientUI() {
       document.body.classList.add("client-mode");
       document.getElementById("clientInfoBadge").hidden = false;
       document.getElementById("clientNameDisplay").textContent = currentClient.username;
       document.getElementById("clientAccessBtn").hidden = true;
       renderClientArea();
+      renderCart();
     }
-
     function openClientModal() {
       document.getElementById("clientRegisterError").hidden = true;
       document.getElementById("clientLoginError").hidden = true;
       switchClientAuthView("login");
       openModal("clientAuthModal");
     }
-
     function switchClientAuthView(view) {
       document.getElementById("clientRegisterView").hidden = view !== "register";
       document.getElementById("clientLoginView").hidden = view !== "login";
@@ -2107,12 +3065,11 @@
       if (pass !== pass2) return fail("As senhas não coincidem.");
 
       const clients = getClients();
-      if (clients[user]) return fail("Este usuário já existe. Escolha outro.");
+      if (clients[user]) return fail("Este usuário já existe.");
 
       const hashed = await hashPassword(pass);
       clients[user] = { passwordHash: hashed, address: null, createdAt: new Date().toISOString() };
       saveClients(clients);
-
       setCurrentClientUsername(user);
       currentClient = { username: user, ...clients[user] };
       applyClientUI();
@@ -2124,14 +3081,11 @@
       const user = document.getElementById("clientLoginUser").value.trim().toLowerCase();
       const pass = document.getElementById("clientLoginPass").value.trim();
       const err = document.getElementById("clientLoginError");
-
       const clients = getClients();
       const record = clients[user];
       if (!record) { err.hidden = false; return; }
-
       const hashed = await hashPassword(pass);
       if (record.passwordHash !== hashed) { err.hidden = false; return; }
-
       err.hidden = true;
       setCurrentClientUsername(user);
       currentClient = { username: user, ...record };
@@ -2146,6 +3100,7 @@
       document.body.classList.remove("client-mode");
       document.getElementById("clientInfoBadge").hidden = true;
       document.getElementById("clientAccessBtn").hidden = false;
+      renderCart();
     }
 
     function renderClientArea() {
@@ -2220,6 +3175,7 @@
       saveClients(clients);
       currentClient.address = clients[currentClient.username].address;
       renderSavedAddress();
+      renderCart();
       showToast("Endereço salvo!", "success");
     }
 
@@ -2231,29 +3187,9 @@
         saveClients(clients);
         currentClient.address = null;
         renderSavedAddress();
+        renderCart();
         showToast("Endereço removido.", "success");
       });
-    }
-
-    function renderOrders() {
-      const box = document.getElementById("ordersListBox");
-      if (!box || !currentClient) return;
-      const all = Storage.getJSON("mj_orders_v2", []).filter(o => o.username === currentClient.username);
-      if (!all.length) {
-        box.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem;">Nenhum pedido registrado ainda.</p>`;
-        return;
-      }
-      box.innerHTML = all.slice().reverse().map(o => {
-        const date = new Date(o.date).toLocaleString("pt-BR");
-        const items = o.items.map(i => `${i.qty}x ${escapeHtml(i.name)}`).join(", ");
-        return `
-          <div class="address-card">
-            <strong>Pedido em ${date}</strong><br/>
-            Itens: ${items}<br/>
-            Total: ${formatBRL(o.total)}
-          </div>
-        `;
-      }).join("");
     }
 
     function switchClientTab(tabId, btn) {
@@ -2275,7 +3211,6 @@
       const savedHash = Storage.get("mj_admin_pass_hash");
       document.getElementById("setupError").hidden = true;
       document.getElementById("loginError").hidden = true;
-
       if (!savedHash) {
         document.getElementById("setupPasswordView").hidden = false;
         document.getElementById("loginPasswordView").hidden = true;
@@ -2288,30 +3223,25 @@
       }
       openModal("adminAuthModal");
     }
-
     function forceCreateNewPassword() {
       document.getElementById("loginPasswordView").hidden = true;
       document.getElementById("setupPasswordView").hidden = false;
       document.getElementById("setupError").hidden = true;
     }
-
     async function submitNewPassword() {
       const p1 = document.getElementById("newAdminPass").value.trim();
       const p2 = document.getElementById("confirmAdminPass").value.trim();
       const err = document.getElementById("setupError");
       err.hidden = true;
-
       if (!p1) { err.textContent = "Digite uma senha."; err.hidden = false; return; }
       if (p1.length < 6) { err.textContent = "Senha muito curta (mín. 6)."; err.hidden = false; return; }
       if (p1 !== p2) { err.textContent = "As senhas não coincidem."; err.hidden = false; return; }
-
       const hash = await hashPassword(p1);
       Storage.set("mj_admin_pass_hash", hash);
       enableAdminMode();
       closeModal("adminAuthModal");
       showToast("Painel admin liberado!", "success");
     }
-
     async function submitAdminLogin() {
       const typed = document.getElementById("adminPassInput").value.trim();
       const savedHash = Storage.get("mj_admin_pass_hash");
@@ -2323,24 +3253,30 @@
         document.getElementById("loginError").hidden = false;
       }
     }
-
     function enableAdminMode() {
       isAdmin = true;
       adminViewMode = false;
+      try { sessionStorage.setItem("mj_admin_active", "1"); } catch {}
       document.body.classList.add("admin-mode");
       document.body.classList.remove("admin-view-mode");
       document.getElementById("adminAccessBtn").hidden = true;
       updateToggleViewLabel();
       renderProducts();
+      updatePendingOrdersBadge();
     }
-
+    function restoreAdminSession() {
+      try {
+        if (sessionStorage.getItem("mj_admin_active") === "1" && Storage.get("mj_admin_pass_hash")) {
+          enableAdminMode();
+        }
+      } catch {}
+    }
     function toggleAdminView() {
       adminViewMode = !adminViewMode;
       document.body.classList.toggle("admin-view-mode", adminViewMode);
       updateToggleViewLabel();
       renderProducts();
     }
-
     function updateToggleViewLabel() {
       const btn = document.getElementById("btnToggleView");
       if (!btn) return;
@@ -2349,30 +3285,39 @@
       if (span) span.textContent = adminViewMode ? "Voltar à edição" : "Ver como cliente";
       if (icon) icon.className = adminViewMode ? "fa-solid fa-pen-to-square" : "fa-solid fa-eye";
     }
-
     function resetAdminPassword() {
       confirmDialog("Deseja criar uma nova senha de administrador?", () => {
         Storage.remove("mj_admin_pass_hash");
-        logoutAdmin();
+        isAdmin = false;
+        try { sessionStorage.removeItem("mj_admin_active"); } catch {}
+        document.body.classList.remove("admin-mode", "admin-view-mode");
+        document.getElementById("adminAccessBtn").hidden = false;
+        renderProducts();
         openAdminModal();
       });
     }
-
     function logoutAdmin() {
+      if (isAdmin && !confirm("Sair do modo admin? Suas alterações já estão salvas localmente neste navegador. Exporte um backup se quiser guardar.")) {
+        return;
+      }
       isAdmin = false;
       adminViewMode = false;
+      try { sessionStorage.removeItem("mj_admin_active"); } catch {}
       document.body.classList.remove("admin-mode", "admin-view-mode");
       document.getElementById("adminAccessBtn").hidden = false;
       renderProducts();
     }
 
+    /* ---------- Export / Import ---------- */
     function exportData() {
       const dump = {
-        version: 4,
+        version: CONFIG.schemaVersion,
         exportedAt: new Date().toISOString(),
         products,
         clients: getClients(),
-        orders: Storage.getJSON("mj_orders_v2", [])
+        orders: Storage.getJSON("mj_orders_v2", []),
+        coupons,
+        priceHistory: Storage.getJSON("mj_price_history", [])
       };
       const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2385,7 +3330,6 @@
       URL.revokeObjectURL(url);
       showToast("Backup exportado!", "success");
     }
-
     function importDataPrompt() {
       const input = document.getElementById("importFileInput");
       input.value = "";
@@ -2402,8 +3346,11 @@
               saveProducts();
               if (data.clients && typeof data.clients === "object") saveClients(data.clients);
               if (Array.isArray(data.orders)) Storage.setJSON("mj_orders_v2", data.orders);
+              if (Array.isArray(data.coupons)) { coupons = data.coupons; saveCoupons(); }
+              if (Array.isArray(data.priceHistory)) Storage.setJSON("mj_price_history", data.priceHistory);
               renderProducts();
               syncCartWithStock();
+              updatePendingOrdersBadge();
               showToast("Dados importados!", "success");
             });
           } catch (err) {
@@ -2416,7 +3363,28 @@
     }
 
     /* ============================================================
-       APP — BOOT
+       COMPARTILHAR CATÁLOGO (Web Share API)
+       ============================================================ */
+    async function shareCatalog() {
+      const shareData = {
+        title: "Mudas Jacarandá",
+        text: "Confira o catálogo de mudas de Jacarandá-Mimoso!",
+        url: location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(location.href);
+          showToast("Link copiado!", "success");
+        } else {
+          showToast("Compartilhamento não suportado.", "warn");
+        }
+      } catch (err) {}
+    }
+
+    /* ============================================================
+       REDES SOCIAIS + BOOT
        ============================================================ */
     function setupSocialLinks() {
       const wppBase = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá! Vim pelo catálogo da Mudas Jacarandá e gostaria de mais informações.")}`;
@@ -2431,11 +3399,21 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      migrateSchema();
       setupSocialLinks();
       restoreClientSession();
+      restoreAdminSession();
+      restoreFilterState();
       syncCartWithStock();
       renderProducts();
       renderCart();
+      updatePendingOrdersBadge();
+
+      if (!crypto?.subtle) {
+        setTimeout(() => {
+          showToast("Este site precisa de HTTPS para funcionar com segurança total.", "warn", 6000);
+        }, 800);
+      }
     });
   </script>
 </body>
